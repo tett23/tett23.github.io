@@ -84,3 +84,7 @@ tett23.github.io（`https://tett23.github.io/`）の現行の仕様をまとめ�
 ## 破棄した ADR
 
 なし
+
+## 文書変更時の CI
+
+[CI](../.github/workflows/ci.yml) は、リポジトリの README、CONTRIBUTING、調査などの文書だけを更新したときにサイトのビルドとテストを省く。`site/` の文書は公開サイトの入力として扱う。差分と ADR・記録の検査は続ける。

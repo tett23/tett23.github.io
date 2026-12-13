@@ -41,3 +41,7 @@ deno run --allow-read scripts/check-site.ts _site
 - `site/aleph/icon.svg` と `site/aleph/screenshots/` は Aleph のもので、MIT License である。
 - `site/golem/sample/kumo-no-ito.gm` は、青空文庫の「蜘蛛の糸」から作った。出どころは `site/golem/sample/README.md` にある。
 - `site/wasm.lock` で取り込むフォント（Noto Serif JP のサブセット）は SIL Open Font License 1.1 で、ライセンスはサイトの `assets/LICENSE-NotoSerifJP.txt` に置く。
+
+## 文書変更時の CI
+
+[CI](.github/workflows/ci.yml) は、リポジトリの README、CONTRIBUTING、調査などの文書だけを更新したときにサイトのビルドとテストを省く。`site/` の文書は公開サイトの入力として扱う。差分と ADR・記録の検査は続ける。
