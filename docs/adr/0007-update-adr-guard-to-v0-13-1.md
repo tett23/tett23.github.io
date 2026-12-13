@@ -1,13 +1,13 @@
 # ADR 0007: adr-guard を v0.13.1 に上げ、ADR のステータスの行を新形式に移す
 
-Status: accepted
+Status: superseded [{"part":"adr-guard の版","by":["docs/adr/0008-update-adr-guard-to-v0.14.0.md"]}]
 
 ## 文脈
 
 このリポジトリの adr-guard は、ページを移したときに入れた（[tett23/tett23 の ADR 0008](https://github.com/tett23/tett23/blob/main/.github/docs/adr/0008-move-product-pages-to-user-site.md)）。
 その ADR は adr-guard を入れることだけを決め、版を決めていない。
 CI の `adr` ジョブは action `tett23/adr-guard@v0.10.0` を使い、`docs/specifications.md` の「ADR の検査」も v0.10.0 と書いている。
-このリポジトリの ADR にも、tett23/tett23 の ADR 0008 にも、この版を決めた記述はない。
+このリポジトリの ADR にも、[tett23/tett23 の ADR 0008](https://github.com/tett23/tett23/blob/main/.github/docs/adr/0008-move-product-pages-to-user-site.md) にも、この版を決めた記述はない。
 
 adr-guard の v0.11.0 から v0.13.1 までで、次のものが加わった。
 
@@ -38,7 +38,7 @@ CI の action だけが v0.10.0 のままでは、手元の pre-commit と CI �
 - tett23/adr-guard のリポジトリで `git diff v0.10.0 v0.13.1 --stat -- action.yml` は何も出力しなかった。action の入力（`base`、`head`、`version`、`allow-status`、`allow-links`、`links`、`check-status`、`check-numbers`、`allow-renumber`）は v0.10.0 と v0.13.1 で同じである。
 - `rg -n 'adr-guard@|v0\.10\.0'` で ADR の外に見つかった adr-guard の版の記述は、`.github/workflows/ci.yml` の 23 行めと、`docs/specifications.md` の 77 行め（「CI の `adr` ジョブは adr-guard v0.10.0 の action を使う。」）だけである。`README.md` は版を書いていない。
 - `.githooks/pre-commit` は `exec adr-guard pre-commit --allow-status --allow-links` である。
-- `git log -- .github/workflows/ci.yml .githooks` の最初のコミットは `8b486f1`（Move the product pages from tett23/tett23 (ADR 0008)）である。tett23/tett23 の ADR 0008 の「新しいリポジトリの ADR と文書」は、adr-guard を入れることだけを書き、版を書いていない。
+- `git log -- .github/workflows/ci.yml .githooks` の最初のコミットは `8b486f1`（Move the product pages from tett23/tett23 ([ADR 0008](https://github.com/tett23/tett23/blob/main/.github/docs/adr/0008-move-product-pages-to-user-site.md))）である。[tett23/tett23 の ADR 0008](https://github.com/tett23/tett23/blob/main/.github/docs/adr/0008-move-product-pages-to-user-site.md) の「新しいリポジトリの ADR と文書」は、adr-guard を入れることだけを書き、版を書いていない。
 - この ADR を足す前の `docs/adr/` の 6 つの ADR は、adr-guard に触れていない（この ADR を除いた `rg -n 'adr-guard' docs/adr` は何も出力しない）。
 
 ### 移行スクリプトの --dry-run
@@ -96,7 +96,7 @@ ADR を足す前の worktree で、`adr-guard links`、`adr-guard check-status`�
 - `.githooks/pre-commit` のコマンドは変えない（`adr-guard pre-commit --allow-status --allow-links` のまま）。Claude Code の hook は全体の設定にあり、このリポジトリには置かない。
 - Codex の hook（v0.11.0 の `adr-guard codex-hook`）は足さない。
 - action の `version` の入力は付けない。ほかの入力も変えない。
-- 前の版を決めた ADR がないので、ステータスを `superseded` にする ADR はない。tett23/tett23 の ADR 0008 は版を決めていないので、そのステータスも変えない。
+- 前の版を決めた ADR がないので、ステータスを `superseded` にする ADR はない。[tett23/tett23 の ADR 0008](https://github.com/tett23/tett23/blob/main/.github/docs/adr/0008-move-product-pages-to-user-site.md) は版を決めていないので、そのステータスも変えない。
 - `README.md` は変えない。README は adr-guard の版もステータスの書き方も書いていない。
 - 移行した行の部分名を書きかえない。`kind` と `note` も足さない。旧形式の行に補足や注記はない。
 - ADR の本文は変えない。
