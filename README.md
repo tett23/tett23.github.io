@@ -14,7 +14,7 @@ tett23 のプロダクトのページを置く GitHub Pages のユーザーサ�
 
 ## 開発
 
-クローン後、git の hook を有効にする。コミット済みの ADR の変更は [adr-guard](https://github.com/tett23/adr-guard) で拒否する。
+クローン後、git の hook を有効にする。コミット済みの ADR の変更は [adr-guard](https://github.com/tett23/adr-guard) で拒否する。CI は v0.14.0 を使う。
 
 ```sh
 git config core.hooksPath .githooks
